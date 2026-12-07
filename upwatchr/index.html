@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UpWatchr - Local-first uptime monitoring for Windows &#xB7; Free</title>
+    <meta name="description" content="Free, native Windows app that watches your websites and services. Multi-channel alerts (email, webhook, Telegram, popup). No accounts, no cloud, no telemetry." />
+    <meta name="keywords" content="website monitoring, uptime monitor Windows, free uptime monitor, local uptime monitoring, native Windows uptime monitor, status page" />
+    <meta name="theme-color" content="#0B0D10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UpWatchr - Local-first uptime monitoring for Windows" />
+    <meta property="og:description" content="Watch your websites and services from your own machine. No cloud, no subscription. Alerts via email, webhook, and Telegram." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="UpWatchr" />
+        <meta property="og:image" content="https://upwatchr.io/images/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="UpWatchr - Local-First Uptime Monitoring for Windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    </script>
+
+    <link rel="icon" href="images/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+
+    <link rel="preload" href="fonts/dmsans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        @font-face {
+            font-family: 'DM Sans';
+            font-style: normal;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url('fonts/dmsans-normal-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'DM Sans';
+            font-style: normal;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url('fonts/dmsans-normal-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: 'DM Sans';
+            font-style: italic;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url('fonts/dmsans-italic-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+            font-family: 'DM Sans';
+            font-style: italic;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url('fonts/dmsans-italic-latin-ext.woff2') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+    </style>
+
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.classList.add(t+'-theme');}}catch(e){}})();</script>
+    <script>if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');</script>
+    <link href="css/output.css" rel="stylesheet" />
+        <link rel="canonical" href="https://upwatchr.io/" />
+    <meta property="og:url" content="https://upwatchr.io/" />
+        <link rel="alternate" hreflang="en" href="https://upwatchr.io/" />
+        <link rel="alternate" hreflang="de" href="https://upwatchr.io/de/" />
+        <link rel="alternate" hreflang="fr" href="https://upwatchr.io/fr/" />
+        <link rel="alternate" hreflang="it" href="https://upwatchr.io/it/" />
+        <link rel="alternate" hreflang="es" href="https://upwatchr.io/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://upwatchr.io/" />
+    <meta property="og:locale" content="en_US" />
+            <meta property="og:locale:alternate" content="de_DE" />
+            <meta property="og:locale:alternate" content="fr_FR" />
+            <meta property="og:locale:alternate" content="it_IT" />
+            <meta property="og:locale:alternate" content="es_ES" />
+
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "UpWatchr",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Free, native Windows uptime monitor that watches your websites and services locally. No accounts, no cloud, no telemetry.",
+      "url": "https://upwatchr.io/",
+      "image": "https://upwatchr.io/images/og-image.png",
+      "downloadUrl": "https://upwatchr.io/releases/UpWatchr-Setup.exe",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vladyslav Fedoniuk"
+      }
+    }
+    </script>
+
+</head>
+<body class="bg-bg-primary text-text-body min-h-screen flex flex-col">
+
+<nav id="main-menu" class="sticky top-0 w-full z-50 bg-[var(--color-chrome-bg)] border-b border-[var(--color-chrome-border)]">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="flex justify-between items-center h-14">
+            <a href="#" class="flex items-center gap-2.5 no-underline group">
+                <img src="images/logo-80.webp" alt="" width="80" height="80" class="h-10 w-10" />
+                <span class="text-lg font-semibold tracking-tight">
+                    <span style="color: var(--color-chrome-accent)">Up</span><span style="color: var(--color-chrome-heading)">Watchr</span>
+                </span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#notifications" class="nav-link">Alerts</a>
+                <a href="#how-it-works" class="nav-link">How it works</a>
+                    <a href="https://upwatchr.io/tools" class="nav-link whitespace-nowrap hidden xl:inline-flex">Free tools</a>
+                    <a href="https://upwatchr.io/blog" class="nav-link">Blog</a>
+                    <a href="https://upwatchr.io/mcp" class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap">AI assistants <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-chrome-accent)">New</span></a>
+
+                <div id="theme-toggle-container" class="ml-2"></div>
+                    <details class="lang-switcher relative">
+        <summary class="flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-lg text-sm text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] hover:bg-[var(--color-chrome-bg-secondary)] transition-colors list-none" aria-label="Language">
+            <img src="images/flags/gb.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+            <span class="font-medium uppercase">en</span>
+            <svg class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </summary>
+        <ul class="lang-menu absolute right-0 mt-1 min-w-[10rem] bg-bg-secondary border border-theme rounded-lg shadow-lg py-1 z-50">
+                <li>
+                    <a href="#" hreflang="en" lang="en"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-accent-primary font-semibold transition-colors">
+                        <img src="images/flags/gb.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>English</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/de/" hreflang="de" lang="de"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/de.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Deutsch</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/fr/" hreflang="fr" lang="fr"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/fr.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Fran&#xE7;ais</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/it/" hreflang="it" lang="it"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/it.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Italiano</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/es/" hreflang="es" lang="es"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/es.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Espa&#xF1;ol</span>
+                    </a>
+                </li>
+        </ul>
+    </details>
+    <style>
+        .lang-switcher > summary { list-style: none; }
+        .lang-switcher > summary::-webkit-details-marker { display: none; }
+        .lang-switcher[open] > summary > svg { transform: rotate(180deg); }
+        /* Above #mobile-menu (z-50, later in the DOM): on a phone the switcher sits in the header
+           bar next to the hamburger, and with the menu open its list would render BEHIND the
+           panel. main.js also closes the menu when the list opens; this covers the 0.3s the
+           panel takes to collapse. */
+        .lang-switcher > .lang-menu { z-index: 60; }
+    </style>
+
+
+                <a href="https://upwatchr.io/releases/UpWatchr-Setup.exe" class="btn nav-download-btn ml-2"
+                   data-umami-event="download" data-umami-event-location="nav">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+                    </svg>
+                    Download
+                </a>
+            </div>
+
+            <div class="lg:hidden flex items-center gap-2">
+                    <details class="lang-switcher relative">
+        <summary class="flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-lg text-sm text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] hover:bg-[var(--color-chrome-bg-secondary)] transition-colors list-none" aria-label="Language">
+            <img src="images/flags/gb.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+            <span class="font-medium uppercase">en</span>
+            <svg class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </summary>
+        <ul class="lang-menu absolute right-0 mt-1 min-w-[10rem] bg-bg-secondary border border-theme rounded-lg shadow-lg py-1 z-50">
+                <li>
+                    <a href="#" hreflang="en" lang="en"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-accent-primary font-semibold transition-colors">
+                        <img src="images/flags/gb.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>English</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/de/" hreflang="de" lang="de"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/de.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Deutsch</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/fr/" hreflang="fr" lang="fr"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/fr.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Fran&#xE7;ais</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/it/" hreflang="it" lang="it"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/it.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Italiano</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://upwatchr.io/es/" hreflang="es" lang="es"
+                       class="flex items-center gap-2.5 px-3 py-2 text-sm no-underline text-text-body hover:text-heading hover:bg-bg-primary transition-colors">
+                        <img src="images/flags/es.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" />
+                        <span>Espa&#xF1;ol</span>
+                    </a>
+                </li>
+        </ul>
+    </details>
+    <style>
+        .lang-switcher > summary { list-style: none; }
+        .lang-switcher > summary::-webkit-details-marker { display: none; }
+        .lang-switcher[open] > summary > svg { transform: rotate(180deg); }
+        /* Above #mobile-menu (z-50, later in the DOM): on a phone the switcher sits in the header
+           bar next to the hamburger, and with the menu open its list would render BEHIND the
+           panel. main.js also closes the menu when the list opens; this covers the 0.3s the
+           panel takes to collapse. */
+        .lang-switcher > .lang-menu { z-index: 60; }
+    </style>
+
+                <div id="theme-toggle-container-mobile"></div>
+                <button id="menu-toggle" class="p-2 rounded-lg border border-[var(--color-chrome-border)]" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <div class="hamburger w-5 space-y-1.5">
+                        <span class="hamburger-line block h-0.5 w-5"></span>
+                        <span class="hamburger-line block h-0.5 w-5"></span>
+                        <span class="hamburger-line block h-0.5 w-5"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu lg:hidden absolute top-14 left-0 right-0 z-50 bg-bg-primary border-b border-theme overflow-hidden">
+        <div class="mobile-menu-scroll container mx-auto px-4 py-3 space-y-1">
+            <a href="#features" class="block py-3 px-4 nav-link">Features</a>
+            <a href="#notifications" class="block py-3 px-4 nav-link">Alerts</a>
+            <a href="#how-it-works" class="block py-3 px-4 nav-link">How it works</a>
+            <a href="#ecosystem" class="block py-3 px-4 nav-link">Our projects</a>
+                <a href="https://upwatchr.io/tools" class="block py-3 px-4 nav-link">Free tools</a>
+                <a href="https://upwatchr.io/blog" class="block py-3 px-4 nav-link">Blog</a>
+                <a href="https://upwatchr.io/mcp" class="block py-3 px-4 nav-link">AI assistants <span class="ml-1 text-xs font-bold uppercase tracking-wider text-[var(--color-accent-text)]">New</span></a>
+            <a href="https://upwatchr.io/releases/UpWatchr-Setup.exe" class="btn mt-3 w-full"
+               data-umami-event="download" data-umami-event-location="nav-mobile">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+                </svg>
+                Download
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-1">
+    
+
+
+<section class="relative overflow-hidden">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="absolute inset-0 dot-grid pointer-events-none"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="relative container mx-auto px-4 max-w-7xl pt-20 lg:pt-28 pb-20">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+            <div class="lg:col-span-5" data-reveal-group="now">
+                <a href="https://upwatchr.io/mcp" class="eyebrow eyebrow-link" data-umami-event="mcp-cta" data-umami-event-location="hero">
+                    <span class="eyebrow-new">New</span>
+                    Works with your AI assistant
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+                <h1 class="mt-6 text-4xl lg:text-6xl xl:text-7xl font-bold text-heading leading-[1.05]">
+                    Know the moment <span class="gradient-text">your sites</span> go down.
+                </h1>
+                <p class="mt-6 text-lg lg:text-xl text-text-body leading-relaxed max-w-xl">
+                    UpWatchr is a tiny native Windows app that watches the URLs you care about and alerts you the second something breaks. No accounts. No cloud. No subscription.
+                </p>
+                <div class="hero-ctas mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+                    <a href="https://upwatchr.io/releases/UpWatchr-Setup.exe" class="btn"
+                       data-umami-event="download" data-umami-event-location="hero">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+                        </svg>
+                        Download for Windows
+                    </a>
+                    <div class="self-start sm:self-center">
+                        <a href="https://apps.microsoft.com/detail/xp99vx619ks2sh?referrer=appbadge&amp;mode=full&amp;cid=upwatchr-home-hero&amp;hl=en-US" class="store-badge" target="_blank" rel="noopener"
+   data-umami-event="store-cta" data-umami-event-location="home-hero">
+    <img src="images/store/ms-store-en-us.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="eager" decoding="async">
+</a>
+
+                    </div>
+                </div>
+                <p class="mt-4">
+    <button type="button" id="hero-video-open" aria-haspopup="dialog" class="btn-ghost" style="cursor:pointer">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" style="flex:none"><path fill="#fff" d="M8.5 7h9v10h-9z" /><path fill="#ff0033" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
+        Watch the video (1 min)
+    </button>
+</p>
+<dialog id="hero-video" aria-label="Watch the video (1 min)" style="padding:0;border:0;background:#000;width:min(96vw,1200px);max-width:none;max-height:none;margin:auto;border-radius:12px;overflow:hidden">
+    <div id="hero-video-box" style="position:relative;aspect-ratio:16/9"></div>
+    <button type="button" id="hero-video-close" aria-label="Close" style="position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:22px;line-height:1;cursor:pointer">&times;</button>
+</dialog>
+<style>#hero-video::backdrop { background: rgba(0, 0, 0, .8); }</style>
+<script>
+    (function () {
+        var open = document.getElementById('hero-video-open'), dialog = document.getElementById('hero-video'),
+            box = document.getElementById('hero-video-box'), close = document.getElementById('hero-video-close');
+        open.addEventListener('click', function () {
+            var frame = document.createElement('iframe');
+            frame.src = 'https://www.youtube-nocookie.com/embed/_49vU_un630?autoplay=1&rel=0';
+            frame.title = dialog.getAttribute('aria-label');
+            frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+            box.appendChild(frame);
+            dialog.showModal();
+            close.focus(); // not the player: Esc must reach the dialog
+        });
+        close.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (e) { if (e.target === dialog) { dialog.close(); } });
+        dialog.addEventListener('close', function () { box.innerHTML = ''; });
+    })();
+</script>
+
+                <a href="#features" class="hero-features-link">
+                    See features
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+                <p class="mt-5 text-sm text-muted flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Windows 10 &amp; 11
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        11.0 MB
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        No telemetry
+                    </span>
+                </p>
+                    <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted ">
+        <span class="mono-pill">
+            <span class="dot dot-online dot-static" style="width:0.42rem;height:0.42rem;"></span>
+            v2026.10.1
+        </span>
+        <span>Released October 19, 2026 &#xB7; 11.0 MB download</span>
+    </p>
+
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="hero-shot">
+                    <picture class="js-theme-pic">
+                        <source media="(prefers-color-scheme: dark)"
+                                srcset="images/hero-app-dark-800.webp 800w, /images/hero-app-dark.webp 1044w, /images/hero-app-dark-2088.webp 2088w"
+                                sizes="(min-width: 1024px) 700px, 94vw">
+                        <img src="images/hero-app-light.webp"
+                             srcset="images/hero-app-light-800.webp 800w, /images/hero-app-light.webp 1044w, /images/hero-app-light-2088.webp 2088w"
+                             sizes="(min-width: 1024px) 700px, 94vw"
+                             data-srcset-dark="images/hero-app-dark-800.webp 800w, /images/hero-app-dark.webp 1044w, /images/hero-app-dark-2088.webp 2088w"
+                             data-srcset-light="images/hero-app-light-800.webp 800w, /images/hero-app-light.webp 1044w, /images/hero-app-light-2088.webp 2088w"
+                             data-src-dark="images/hero-app-dark.webp"
+                             data-src-light="images/hero-app-light.webp"
+                             alt="UpWatchr dashboard"
+                             width="1044" height="656" loading="eager" fetchpriority="high" decoding="async" />
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="section-divide py-24">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="max-w-2xl" data-reveal-group>
+            <span class="eyebrow">What it does</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">Everything you need. <span class="gradient-text">Nothing you don't.</span></h2>
+            <p class="mt-5 text-lg text-text-body">No dashboards to learn. No tiers to upgrade. Just reliable monitoring that lives on your machine.</p>
+        </div>
+
+        <div class="mt-14 bento" data-reveal-group>
+            <div class="card card-hover card-spotlight b-hero">
+                <div class="flex items-start justify-between">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12" r="8"/>
+        </svg>
+
+                    </div>
+                    <span class="live-badge"><span class="live-dot"></span>Live</span>
+                </div>
+                <h3 class="mt-5 font-semibold text-heading">Real-time status, no refresh</h3>
+                <p class="mt-3 text-text-body leading-relaxed">
+                    Each site is pinged on its own interval. The status dot updates the moment something changes - no refresh, no polling the page, no clicking around.
+                </p>
+                <div class="b-hero-visual flex flex-col gap-2.5">
+                    <div class="scan-beam" aria-hidden="true"></div>
+                        <div class="demo-row flex items-center gap-3 px-3 py-2.5 rounded-lg border border-theme bg-bg-secondary"
+                             data-status="online" data-lat="142">
+                            <span class="dot js-dot dot-online"></span>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-semibold text-heading truncate">Production API</div>
+                                <div class="text-xs text-muted truncate font-mono js-code">HTTP 200 &#xB7; 142 ms</div>
+                            </div>
+                            <div class="ticks js-ticks" aria-hidden="true"></div>
+                            <span class="pill js-pill pill-online" data-on="online" data-off="offline">online</span>
+                        </div>
+                        <div class="demo-row flex items-center gap-3 px-3 py-2.5 rounded-lg border border-theme bg-bg-secondary"
+                             data-status="online" data-lat="98">
+                            <span class="dot js-dot dot-online"></span>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-semibold text-heading truncate">Marketing site</div>
+                                <div class="text-xs text-muted truncate font-mono js-code">HTTP 200 &#xB7; 98 ms</div>
+                            </div>
+                            <div class="ticks js-ticks" aria-hidden="true"></div>
+                            <span class="pill js-pill pill-online" data-on="online" data-off="offline">online</span>
+                        </div>
+                        <div class="demo-row flex items-center gap-3 px-3 py-2.5 rounded-lg border border-theme bg-bg-secondary"
+                             data-status="offline" data-lat="210">
+                            <span class="dot js-dot dot-offline"></span>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-sm font-semibold text-heading truncate">Staging</div>
+                                <div class="text-xs text-muted truncate font-mono js-code">HTTP 503 &#xB7; -</div>
+                            </div>
+                            <div class="ticks js-ticks" aria-hidden="true"></div>
+                            <span class="pill js-pill pill-offline" data-on="online" data-off="offline">offline</span>
+                        </div>
+                </div>
+            </div>
+
+            <div class="card card-hover card-spotlight b-wide">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 5-9 5-9-5 9-5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13l9 5 9-5M3 18l9 5 9-5"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Multi-channel alerts</h3>
+                <p class="mt-2 text-text-body leading-relaxed">Popup, email, webhook, Telegram, or run a local app. Toggle independently. Mix and match.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-wide">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <rect x="5" y="11" width="14" height="9" rx="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 118 0v3"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Local-first</h3>
+                <p class="mt-2 text-text-body leading-relaxed">All data stays on your machine. No account, no cloud, no telemetry - ever.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-third">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h14M20 18h0"/>
+            <circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Advanced HTTP</h3>
+                <p class="mt-2 text-text-body leading-relaxed">Any verb, custom headers and body, basic auth, expected status codes, follow-redirects toggle, per-site timeouts.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-third">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 13h7l-1 9 9-11h-7l1-9z"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Instant</h3>
+                <p class="mt-2 text-text-body leading-relaxed">Native Windows app, not Electron. Tiny install, instant startup, near-zero memory footprint.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-third">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 16v-3m4 3V9m4 7v-5"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Uptime history</h3>
+                <p class="mt-2 text-text-body leading-relaxed">Every status transition is recorded so future charts can show per-site and global uptime over time.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-half">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Local status page</h3>
+                <p class="mt-2 text-text-body leading-relaxed">Opt-in HTTP server exposes a localhost status page with live auto-refresh. Password-protect it if you like.</p>
+            </div>
+
+            <div class="card card-hover card-spotlight b-half b-accent">
+                <div class="icon-tile">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+
+                </div>
+                <h3 class="mt-5 text-lg font-semibold text-heading">Free, forever</h3>
+                <p class="mt-2 text-text-body leading-relaxed">No paid tier, no trial countdown, no upsell. The whole thing is free.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="ai-assistants" class="section-divide py-24">
+    <div class="container mx-auto px-4 max-w-7xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5" data-reveal-group>
+            <span class="eyebrow">New · MCP server</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">Your watchlist, <span class="gradient-text">in your AI assistant.</span></h2>
+            <p class="mt-5 text-lg text-text-body leading-relaxed">
+                Ask Claude, Cursor or VS Code which sites are down, what changed overnight and how long it was out. UpWatchr answers from its own history - and, once you allow it, adds, pauses or re-checks sites for you.
+            </p>
+            <ul class="mt-6 space-y-3">
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Off until you turn it on, and read-only until you allow more.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Removing a site always asks you in UpWatchr first.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">API keys, passwords and bot tokens are never shared with the assistant.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">One-click setup for Claude Desktop, Cursor, VS Code, Windsurf and Gemini CLI.</span>
+                </li>
+            </ul>
+            <a href="https://upwatchr.io/mcp" class="btn-ghost mt-8" data-umami-event="mcp-cta" data-umami-event-location="home-section">
+                How it works
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+        <div class="lg:col-span-7">
+            <figure class="mcp-chat mcp-chat-lg" aria-label="An example conversation">
+                <div class="mcp-chat-row mcp-chat-you">
+                    <span class="mcp-chat-who">You</span>
+                    <p>What went down while I was asleep?</p>
+                </div>
+                <div class="mcp-chat-calls">
+                    <span>upwatchr_history</span><span>upwatchr_uptime</span>
+                </div>
+                <div class="mcp-chat-row mcp-chat-ai">
+                    <span class="mcp-chat-who">Assistant</span>
+                    <p>Two things. staging-api was offline from 03:12 to 03:40 - 28 minutes of 502s. The NAS admin panel timed out twice and recovered both times. Everything else stayed up.</p>
+                </div>
+                <div class="mcp-chat-row mcp-chat-you">
+                    <span class="mcp-chat-who">You</span>
+                    <p>Check staging-api now.</p>
+                </div>
+                <div class="mcp-chat-calls">
+                    <span>upwatchr_check_site</span>
+                </div>
+                <div class="mcp-chat-row mcp-chat-ai">
+                    <span class="mcp-chat-who">Assistant</span>
+                    <p>It's back: 200 OK in 184 ms.</p>
+                </div>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="notifications" class="section-divide py-24 bg-bg-secondary">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="max-w-2xl" data-reveal-group>
+            <span class="eyebrow">Alerts</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">Notify me - <span class="gradient-text">but only how I want.</span></h2>
+            <p class="mt-5 text-lg text-text-body">Every channel is independent. Want a Telegram nudge plus a desktop popup? Done. Want webhook-only with no popups? Done.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-4" data-reveal-group>
+                <div class="card card-hover card-spotlight">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14V11a6 6 0 10-12 0v3a2 2 0 01-.6 1.6L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+
+                    </div>
+                    <h3 class="mt-5 text-base font-semibold text-heading">Popup</h3>
+                    <p class="mt-2 text-sm text-text-body leading-relaxed">Native Windows toast with site name, URL, HTTP code, and latency.</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/>
+        </svg>
+
+                    </div>
+                    <h3 class="mt-5 text-base font-semibold text-heading">Email</h3>
+                    <p class="mt-2 text-sm text-text-body leading-relaxed">Gmail, Outlook, or any SMTP server. Rich HTML body with the full request context.</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a4 4 0 105.66 0l3.34-3.34a4 4 0 10-5.66-5.66l-1.5 1.5m-3.66 3.66l-1.5 1.5a4 4 0 105.66 5.66L14 13"/>
+        </svg>
+
+                    </div>
+                    <h3 class="mt-5 text-base font-semibold text-heading">Webhook</h3>
+                    <p class="mt-2 text-sm text-text-body leading-relaxed">POST JSON or GET querystring with siteId, method, status code, latency, and error.</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+
+                    </div>
+                    <h3 class="mt-5 text-base font-semibold text-heading">Telegram</h3>
+                    <p class="mt-2 text-sm text-text-body leading-relaxed">Paste a bot token, hit Connect, done. Chat ID is auto-detected.</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="icon-tile">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 9l3 3-3 3M13 15h4"/>
+        </svg>
+
+                    </div>
+                    <h3 class="mt-5 text-base font-semibold text-heading">Local app</h3>
+                    <p class="mt-2 text-sm text-text-body leading-relaxed">Run a script or executable with siteId, status, HTTP code, latency as args.</p>
+                </div>
+        </div>
+
+        <div class="mt-14 grid lg:grid-cols-3 gap-5" data-reveal-group>
+            <div class="card p-0 overflow-hidden">
+                <div class="px-5 py-3 border-b border-theme bg-bg-secondary text-xs text-muted font-mono">
+                    Windows tray toast
+                </div>
+                <div class="p-5 flex items-start gap-3">
+                    <span class="w-2 h-10 rounded-full" style="background:var(--color-status-offline,#d63b3b);"></span>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-semibold text-heading">Production API is offline</div>
+                        <div class="mt-1 text-xs text-muted truncate font-mono">https://api.example.com/healthz</div>
+                        <div class="mt-1 text-xs text-muted font-mono">HTTP 503 · 142ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-0 overflow-hidden">
+                <div class="px-5 py-3 border-b border-theme bg-bg-secondary text-xs text-muted font-mono">
+                    Telegram message
+                </div>
+                <div class="p-5 text-sm leading-relaxed">
+                    <div class="text-heading font-semibold">🔴 Production API is offline</div>
+                    <div class="mt-1 text-accent-primary font-mono break-all">https://api.example.com/healthz</div>
+                    <div class="mt-1 text-text-body font-mono text-xs">GET · HTTP 503 · 142ms</div>
+                </div>
+            </div>
+
+            <div class="card p-0 overflow-hidden">
+                <div class="px-5 py-3 border-b border-theme bg-bg-secondary text-xs text-muted font-mono">
+                    Webhook JSON
+                </div>
+                <pre class="p-5 text-xs leading-relaxed font-mono text-text-body overflow-x-auto m-0" style="background:transparent;">{
+  <span class="tok-k">"siteName"</span>: <span class="tok-s">"Production API"</span>,
+  <span class="tok-k">"url"</span>: <span class="tok-s">"https://api.example.com/healthz"</span>,
+  <span class="tok-k">"method"</span>: <span class="tok-s">"GET"</span>,
+  <span class="tok-k">"previousStatus"</span>: <span class="tok-s">"Online"</span>,
+  <span class="tok-k">"newStatus"</span>: <span class="tok-s">"Offline"</span>,
+  <span class="tok-k">"statusCode"</span>: <span class="tok-n">503</span>,
+  <span class="tok-k">"responseTimeMs"</span>: <span class="tok-n">142</span>
+}</pre>
+            </div>
+        </div>
+
+        <div class="mt-8 text-sm text-muted text-center">
+            Every channel has a <strong class="text-heading">Send test</strong> button in settings, so you can preview the exact alert before going live.
+        </div>
+    </div>
+</section>
+
+<section class="section-divide py-24">
+    <div class="container mx-auto px-4 max-w-7xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5" data-reveal-group>
+            <span class="eyebrow">Optional · localhost-only</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">Your watchlist, <span class="gradient-text">in a browser.</span></h2>
+            <p class="mt-5 text-lg text-text-body leading-relaxed">
+                Flip a toggle in settings and UpWatchr starts a tiny HTTP server on localhost. Open the URL in any browser to see the live status of every site you're monitoring. Matches your desktop theme.
+            </p>
+            <ul class="mt-6 space-y-3">
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Bound to <code class="font-mono text-heading">127.0.0.1</code> - never exposed beyond your machine.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Live auto-refresh - status updates every second without reloading the page.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Optional password gate. Set one in settings and visitors get a login screen.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-accent-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span class="text-text-body">Read-only - no way to add or remove sites from the web view.</span>
+                </li>
+            </ul>
+        </div>
+        <div class="lg:col-span-7">
+            <div class="hero-shot">
+                <picture class="js-theme-pic">
+                    <source media="(prefers-color-scheme: dark)" srcset="images/status-page-dark.webp">
+                    <img src="images/status-page-light.webp"
+                         data-src-dark="images/status-page-dark.webp"
+                         data-src-light="images/status-page-light.webp"
+                         alt="UpWatchr local status page"
+                         width="879" height="575" loading="lazy" decoding="async" />
+                </picture>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="section-divide py-24 bg-bg-secondary">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="max-w-2xl" data-reveal-group>
+            <span class="eyebrow">How it works</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">Three steps to <span class="gradient-text">peace of mind.</span></h2>
+            <p class="mt-5 text-lg text-text-body">Installs in seconds. Notifies you for years.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-5" data-reveal-group>
+                <div class="card card-hover card-spotlight">
+                    <div class="step-number">01</div>
+                    <h3 class="mt-4 text-lg font-semibold text-heading">Add a site</h3>
+                    <p class="mt-2 text-text-body leading-relaxed">Paste a URL, optionally name it, set how often to check (default 60s).</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="step-number">02</div>
+                    <h3 class="mt-4 text-lg font-semibold text-heading">Pick channels</h3>
+                    <p class="mt-2 text-text-body leading-relaxed">Popup is on by default. Add email, webhook, or Telegram in seconds.</p>
+                </div>
+                <div class="card card-hover card-spotlight">
+                    <div class="step-number">03</div>
+                    <h3 class="mt-4 text-lg font-semibold text-heading">Forget about it</h3>
+                    <p class="mt-2 text-text-body leading-relaxed">UpWatchr lives in the tray. When a site flips status, you&#x27;ll know - exactly the way you asked.</p>
+                </div>
+        </div>
+    </div>
+</section>
+
+<section id="ecosystem" class="section-divide py-24">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="max-w-2xl" data-reveal-group>
+            <span class="eyebrow">Our projects</span>
+            <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading">More from <span class="gradient-text">our workshop.</span></h2>
+            <p class="mt-5 text-lg text-text-body">Built by the same hands. Same philosophy: local-first, no subscriptions, no nonsense.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5" data-reveal-group>
+                <a href="https://backupkit.io?referrer=upwatchr" target="_blank" rel="noopener"
+                   class="card card-hover card-spotlight no-underline group flex flex-col">
+                    <div class="flex items-center gap-3">
+                        <img src="images/apps/backupkit.webp" alt="BackupKit" width="72" height="72" class="h-9 w-9 rounded-md" loading="lazy" decoding="async" />
+                        <span class="text-base font-semibold text-heading group-hover:text-accent-primary transition-colors">BackupKit</span>
+                    </div>
+                    <p class="mt-3 text-sm text-text-body leading-relaxed flex-1">Set-and-forget Windows backup to any cloud, NAS or drive.</p>
+                    <div class="mt-4 text-xs font-semibold text-accent-primary flex items-center gap-1.5 uppercase tracking-wider">
+                        Visit
+                        <svg class="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </div>
+                </a>
+                <a href="https://ftpie.com?referrer=upwatchr" target="_blank" rel="noopener"
+                   class="card card-hover card-spotlight no-underline group flex flex-col">
+                    <div class="flex items-center gap-3">
+                        <img src="images/apps/ftpie.webp" alt="FTPie" width="72" height="72" class="h-9 w-9 rounded-md" loading="lazy" decoding="async" />
+                        <span class="text-base font-semibold text-heading group-hover:text-accent-primary transition-colors">FTPie</span>
+                    </div>
+                    <p class="mt-3 text-sm text-text-body leading-relaxed flex-1">Cloud file manager &#xB7; backup &#xB7; sharing across S3, FTP, SFTP, and more.</p>
+                    <div class="mt-4 text-xs font-semibold text-accent-primary flex items-center gap-1.5 uppercase tracking-wider">
+                        Visit
+                        <svg class="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </div>
+                </a>
+                <a href="https://rssly.io?referrer=upwatchr" target="_blank" rel="noopener"
+                   class="card card-hover card-spotlight no-underline group flex flex-col">
+                    <div class="flex items-center gap-3">
+                        <img src="images/apps/rssly.webp" alt="RSSly" width="72" height="72" class="h-9 w-9 rounded-md" loading="lazy" decoding="async" />
+                        <span class="text-base font-semibold text-heading group-hover:text-accent-primary transition-colors">RSSly</span>
+                    </div>
+                    <p class="mt-3 text-sm text-text-body leading-relaxed flex-1">Free offline RSS reader for Windows with 100&#x2B; curated feeds.</p>
+                    <div class="mt-4 text-xs font-semibold text-accent-primary flex items-center gap-1.5 uppercase tracking-wider">
+                        Visit
+                        <svg class="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </div>
+                </a>
+                <a href="https://tabchart.com?referrer=upwatchr" target="_blank" rel="noopener"
+                   class="card card-hover card-spotlight no-underline group flex flex-col">
+                    <div class="flex items-center gap-3">
+                        <img src="images/apps/tabchart.webp" alt="TabChart" width="72" height="72" class="h-9 w-9 rounded-md" loading="lazy" decoding="async" />
+                        <span class="text-base font-semibold text-heading group-hover:text-accent-primary transition-colors">TabChart</span>
+                    </div>
+                    <p class="mt-3 text-sm text-text-body leading-relaxed flex-1">Native crypto charts with workspaces, alerts, and screener.</p>
+                    <div class="mt-4 text-xs font-semibold text-accent-primary flex items-center gap-1.5 uppercase tracking-wider">
+                        Visit
+                        <svg class="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </div>
+                </a>
+                <a href="https://snoq.io?referrer=upwatchr" target="_blank" rel="noopener"
+                   class="card card-hover card-spotlight no-underline group flex flex-col">
+                    <div class="flex items-center gap-3">
+                        <img src="images/apps/snoq.webp" alt="Snoq" width="72" height="72" class="h-9 w-9 rounded-md" loading="lazy" decoding="async" />
+                        <span class="text-base font-semibold text-heading group-hover:text-accent-primary transition-colors">Snoq</span>
+                    </div>
+                    <p class="mt-3 text-sm text-text-body leading-relaxed flex-1">Hidden-gem app from the same maker. Worth a look.</p>
+                    <div class="mt-4 text-xs font-semibold text-accent-primary flex items-center gap-1.5 uppercase tracking-wider">
+                        Visit
+                        <svg class="h-3 w-3 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </div>
+                </a>
+        </div>
+    </div>
+</section>
+
+<section id="download" class="section-divide overflow-hidden">
+    <div class="cta-glow container mx-auto px-4 max-w-4xl py-24 lg:py-32 text-center" data-reveal-group>
+        <span class="eyebrow">
+            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Available now
+        </span>
+        <h2 class="mt-5 text-3xl lg:text-5xl font-bold text-heading leading-[1.1]">Stop checking. <span class="gradient-text">Start watching.</span></h2>
+        <p class="mt-5 text-lg text-text-body max-w-2xl mx-auto">
+            UpWatchr is here. Drop in your first URL and you'll have a working uptime monitor in under a minute - free, forever.
+        </p>
+        <div class="cta-ctas mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="https://upwatchr.io/releases/UpWatchr-Setup.exe" class="btn"
+               data-umami-event="download" data-umami-event-location="cta">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+                </svg>
+                Download for Windows
+            </a>
+            <div class="self-center">
+                <a href="https://apps.microsoft.com/detail/xp99vx619ks2sh?referrer=appbadge&amp;mode=full&amp;cid=upwatchr-home-download&amp;hl=en-US" class="store-badge" target="_blank" rel="noopener"
+   data-umami-event="store-cta" data-umami-event-location="home-download">
+    <img src="images/store/ms-store-en-us.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" decoding="async">
+</a>
+
+            </div>
+        </div>
+            <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted justify-center">
+        <span class="mono-pill">
+            <span class="dot dot-online dot-static" style="width:0.42rem;height:0.42rem;"></span>
+            v2026.10.1
+        </span>
+        <span>Released October 19, 2026 &#xB7; 11.0 MB download</span>
+    </p>
+
+        <p class="mt-3 text-sm text-muted">Windows 10 &amp; 11 · 64-bit · Free forever · No accounts, no telemetry.</p>
+        <div class="dl-install">
+    <div class="dl-install-block">
+        <h3 class="dl-install-h">Other ways to install</h3>
+        <p class="dl-install-p">The package manager downloads the same signed installer and checks its SHA-256 before it runs.</p>
+        <div class="install-term">
+    <div class="install-line">
+        <code><span class="tp" aria-hidden="true">PS&gt;</span> <span class="install-cmd">choco install upwatchr</span></code>
+        <button type="button" class="install-copy" data-copy="choco install upwatchr" aria-label="Copy: choco install upwatchr"
+                data-umami-event="install-copy" data-umami-event-channel="chocolatey" data-umami-event-location="home-download">
+            <svg class="install-copy-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <svg class="install-copy-done" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span class="install-copy-label" aria-live="polite">Copy</span>
+        </button>
+    </div>
+</div>
+<script>
+    (function () {
+        if (window.__installCopyReady) return;
+        window.__installCopyReady = true;
+        var copied = "Copied";
+        var manual = "Press Ctrl\u002BC";
+        function selectCommand(btn) {
+            var cmd = btn.parentNode.querySelector('.install-cmd');
+            if (!cmd || !window.getSelection) return;
+            var range = document.createRange();
+            range.selectNodeContents(cmd);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest ? e.target.closest('.install-copy') : null;
+            if (!btn) return;
+            var label = btn.querySelector('.install-copy-label');
+            var original = label.getAttribute('data-label') || label.textContent;
+            label.setAttribute('data-label', original);
+            var show = function (text, ok) {
+                label.textContent = text;
+                btn.classList.toggle('is-copied', !!ok);
+                clearTimeout(btn._resetTimer);
+                btn._resetTimer = setTimeout(function () {
+                    label.textContent = original;
+                    btn.classList.remove('is-copied');
+                }, 2000);
+            };
+            var text = btn.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { show(copied, true); }, function () { selectCommand(btn); show(manual); });
+            } else {
+                selectCommand(btn);
+                show(manual);
+            }
+        });
+    })();
+</script>
+
+
+        <a href="https://community.chocolatey.org/packages/upwatchr" target="_blank" rel="noopener" class="dl-install-link">Chocolatey package page<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+    </div>
+        <div class="dl-install-block">
+            <h3 class="dl-install-h">Verify what you downloaded</h3>
+            <div class="install-term dl-hash">
+                <div class="install-line">
+                    <code class="install-value"><span class="install-cmd" id="installer-sha256">7A98EBAB17660580<wbr>BA45BFF8C5AFA53D<wbr>2F2CDDD286BA1646<wbr>F45D17AAA7849148</span></code>
+                    <button type="button" class="install-copy" data-copy="7A98EBAB17660580BA45BFF8C5AFA53D2F2CDDD286BA1646F45D17AAA7849148" aria-label="Copy: SHA-256">
+                        <svg class="install-copy-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <svg class="install-copy-done" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span class="install-copy-label" aria-live="polite">Copy</span>
+                    </button>
+                </div>
+            </div>
+            <p class="dl-install-p dl-install-gap">Run this in PowerShell and compare:</p>
+            <div class="install-term">
+                <div class="install-line">
+                    <code><span class="tp" aria-hidden="true">PS&gt;</span> <span class="install-cmd"><span class="whitespace-nowrap">Get-FileHash</span> <span class="whitespace-nowrap">.\UpWatchr-Setup.exe</span> <span class="whitespace-nowrap">-Algorithm</span> <span class="whitespace-nowrap">SHA256</span></span></code>
+                    <button type="button" class="install-copy" data-copy="Get-FileHash .\UpWatchr-Setup.exe -Algorithm SHA256" aria-label="Copy: Get-FileHash .\UpWatchr-Setup.exe -Algorithm SHA256">
+                        <svg class="install-copy-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <svg class="install-copy-done" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span class="install-copy-label" aria-live="polite">Copy</span>
+                    </button>
+                </div>
+            </div>
+            <p class="dl-install-p dl-install-gap">
+                Signed by <strong>BitQuail Sp. z o. o. (Rzesz&#xF3;w, Poland)</strong>, issued by Microsoft ID Verified CS AOC CA 03.
+                BitQuail and UpWatchr have the same owner, Vladyslav Fedoniuk - the name the Microsoft Store and Chocolatey show as the publisher.
+            </p>
+            <p class="dl-install-p">
+                Right-click the installer &rarr; <strong>Properties &rarr; Digital Signatures</strong>. The signature is timestamped, so it stays valid after the signing certificate expires.
+            </p>
+        </div>
+</div>
+
+    </div>
+</section>
+
+
+    <section id="latest-posts" class="section-divide py-24" aria-labelledby="latest-posts-heading">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" data-reveal-group>
+                <div class="max-w-2xl">
+                    <span class="eyebrow">From the blog</span>
+                    <h2 id="latest-posts-heading" class="mt-5 text-3xl lg:text-5xl font-bold text-heading">What we <span class="gradient-text">measured.</span></h2>
+                    <p class="mt-5 text-lg text-text-body">We test the web's top sites and services, and publish the data.</p>
+                </div>
+                <a href="https://upwatchr.io/blog" class="inline-flex items-center gap-1.5 min-h-[44px] font-medium text-accent-text whitespace-nowrap no-underline group/all">
+                    View all articles
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-150 motion-safe:group-hover/all:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+            </div>
+
+            <div class="mt-12 grid gap-5 md:grid-cols-2" data-reveal-group>
+                    <a href="https://upwatchr.io/blog/security-headers-top-websites-2026" class="card card-hover no-underline group p-0! overflow-hidden flex flex-col">
+                        <div class="flex-shrink-0 aspect-[16/9] overflow-hidden bg-bg-secondary">
+                            <img src="images/blog/security-headers-top-websites-2026/card.webp" alt="" width="800" height="450" loading="lazy" decoding="async"
+                                 class="w-full h-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-[1.03]" />
+                        </div>
+                        <div class="flex flex-col flex-1 p-5 md:p-6">
+                            <div class="flex items-center gap-2 text-sm text-muted mb-2">
+                                <span class="font-semibold text-accent-text">Research</span>
+                                <span aria-hidden="true">&middot;</span>
+                                <time datetime="2026-11-04">Nov 4, 2026</time>
+                            </div>
+                            <h3 class="text-xl font-semibold leading-snug text-heading group-hover:text-accent-primary transition-colors mb-2">Security headers in 2026: we checked the 10,000 most popular websites</h3>
+                            <p class="text-base text-text-body line-clamp-3 mb-4">We checked the security headers of the 10,000 most popular websites. 59% force HTTPS with HSTS, 35% send a Content-Security-Policy, and only 4.8% have one that blocks inline scripts.</p>
+                            <span class="mt-auto text-sm text-muted">7 min read</span>
+                        </div>
+                    </a>
+                    <a href="https://upwatchr.io/blog/who-blocks-ai-crawlers-2026" class="card card-hover no-underline group p-0! overflow-hidden flex flex-col">
+                        <div class="flex-shrink-0 aspect-[16/9] overflow-hidden bg-bg-secondary">
+                            <img src="images/blog/who-blocks-ai-crawlers-2026/card.webp" alt="" width="800" height="450" loading="lazy" decoding="async"
+                                 class="w-full h-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-[1.03]" />
+                        </div>
+                        <div class="flex flex-col flex-1 p-5 md:p-6">
+                            <div class="flex items-center gap-2 text-sm text-muted mb-2">
+                                <span class="font-semibold text-accent-text">Research</span>
+                                <span aria-hidden="true">&middot;</span>
+                                <time datetime="2026-11-04">Nov 4, 2026</time>
+                            </div>
+                            <h3 class="text-xl font-semibold leading-snug text-heading group-hover:text-accent-primary transition-colors mb-2">Who blocks AI crawlers? We read the robots.txt of the 10,000 most popular websites</h3>
+                            <p class="text-base text-text-body line-clamp-3 mb-4">We read the robots.txt and llms.txt of the 10,000 most popular domains. 1 in 7 robots.txt files blocks GPTBot, 1 in 8 sites that answered publishes an llms.txt, and some do both.</p>
+                            <span class="mt-auto text-sm text-muted">10 min read</span>
+                        </div>
+                    </a>
+            </div>
+        </div>
+    </section>
+
+
+
+</main>
+
+<footer class="bg-[var(--color-chrome-bg)] border-t border-[var(--color-chrome-border)] text-[var(--color-chrome-muted)]">
+    <div class="container mx-auto px-4 max-w-7xl pt-16 pb-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+            <div class="md:col-span-3">
+                <h5 class="text-xs font-semibold text-[var(--color-chrome-heading)] uppercase tracking-wider mb-4">Product</h5>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#features" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Features</a></li>
+                    <li><a href="#notifications" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Alerts</a></li>
+                    <li><a href="#how-it-works" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">How it works</a></li>
+                    <li><a href="#download" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Download</a></li>
+                    <li><a href="https://upwatchr.io/use-cases/windows-server-monitor" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Windows Server Monitor</a></li>
+                    <li><a href="https://upwatchr.io/mcp" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">AI assistants (MCP)</a></li>
+                    <li><a href="https://upwatchr.io/blog" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Blog</a></li>
+                    <li><a href="https://upwatchr.io/compare" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Comparisons</a></li>
+                    <li><a href="https://upwatchr.io/compare/upwatchr-vs-uptimerobot" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">vs UptimeRobot</a></li>
+                    <li><a href="https://upwatchr.io/compare/upwatchr-vs-uptime-kuma" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">vs Uptime Kuma</a></li>
+                    <li><a href="https://upwatchr.io/compare/upwatchr-vs-pingdom" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">vs Pingdom</a></li>
+                    <li><a href="https://upwatchr.io/compare/upwatchr-vs-statuscake" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">vs StatusCake</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3">
+                <h5 class="text-xs font-semibold text-[var(--color-chrome-heading)] uppercase tracking-wider mb-4">Free tools</h5>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="https://upwatchr.io/tools/http-status-checker" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">HTTP status checker</a></li>
+                    <li><a href="https://upwatchr.io/tools/smtp-test" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">SMTP test</a></li>
+                    <li><a href="https://upwatchr.io/tools/telegram-chat-id" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Telegram chat ID finder</a></li>
+                    <li><a href="https://upwatchr.io/tools/uptime-calculator" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">SLA &amp; uptime calculator</a></li>
+                    <li><a href="https://upwatchr.io/tools" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">All tools</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3">
+                <h5 class="text-xs font-semibold text-[var(--color-chrome-heading)] uppercase tracking-wider mb-4">More</h5>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="https://ftpie.com?referrer=upwatchr" target="_blank" rel="noopener" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">FTPie</a></li>
+                    <li><a href="https://rssly.io?referrer=upwatchr" target="_blank" rel="noopener" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">RSSly</a></li>
+                    <li><a href="https://tabchart.com?referrer=upwatchr" target="_blank" rel="noopener" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">TabChart</a></li>
+                    <li><a href="https://snoq.io?referrer=upwatchr" target="_blank" rel="noopener" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Snoq</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3">
+                <h5 class="text-xs font-semibold text-[var(--color-chrome-heading)] uppercase tracking-wider mb-4">Contact</h5>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="https://upwatchr.io/contact" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Contact &amp; support</a></li>
+                    <li><a href="https://upwatchr.io/faq" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">FAQ</a></li>
+                    <li><a href="https://upwatchr.io/privacy-policy" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Privacy Policy</a></li>
+                    <li><a href="https://upwatchr.io/eula" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">EULA</a></li>
+                    <li><a href="/cdn-cgi/l/email-protection#f89b97968c999b8cb89e8c88919dd69b9795" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">Email</a></li>
+                    <li><a href="https://www.youtube.com/@built_by_vlad" target="_blank" rel="noopener" class="text-[var(--color-chrome-text)] hover:text-[var(--color-chrome-heading)] transition-colors">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FTPie cross-promo banner (full width) -->
+        <a href="https://ftpie.com" target="_blank" rel="noopener noreferrer"
+           class="group block no-underline mb-8">
+            <div class="relative rounded-2xl border border-[var(--color-chrome-accent-primary)]/25 bg-[var(--color-chrome-accent-primary)]/5 hover:border-[var(--color-chrome-accent-primary)]/50 hover:bg-[var(--color-chrome-accent-primary)]/10 transition-all duration-300 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                    <!-- Icon -->
+                    <div class="flex-shrink-0 rounded-xl border border-[var(--color-chrome-accent-primary)]/30 group-hover:border-[var(--color-chrome-accent-primary)]/60 bg-[var(--color-chrome-bg)] p-3 transition-all duration-300">
+                        <img src="images/ftpie-icon.webp" alt="FTPie" width="48" height="48" class="h-8 w-8" loading="lazy" decoding="async">
+                    </div>
+
+                    <!-- Text -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-chrome-accent)]">Also by the same developer</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-[var(--color-chrome-heading)] group-hover:text-[var(--color-chrome-accent)] transition-colors mb-1">FTPie - one place for all your cloud storage</h3>
+                        <p class="text-sm text-[var(--color-chrome-muted)] leading-relaxed max-w-2xl">Manage FTP, SFTP, S3, Google Drive, Dropbox, and more from a single native Windows app. Transfer, sync, edit, and share files across every service you use.</p>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-chrome-accent)] whitespace-nowrap">
+                        <span>Visit ftpie.com</span>
+                        <svg class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <div class="border-t border-[var(--color-chrome-border)] pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[var(--color-chrome-muted)]">
+            <p>&copy; 2026 Vladyslav Fedoniuk. All rights reserved.</p>
+            <div class="inline-flex items-center gap-2">
+                <span class="dot dot-online dot-static" style="width:0.4rem;height:0.4rem;"></span>
+                All systems normal
+            </div>
+            <p class="font-mono">Built in Europe · v2026.10.1</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+    <script>
+    // Theme <picture>s default to prefers-color-scheme; when the user overrides the theme
+    // via the toggle (stored in localStorage), swap src/srcset from the data-* attributes.
+    // Writing the full srcset string (not just src) keeps the responsive markup intact,
+    // and pointing <source> and <img> at the same files avoids double downloads.
+    (function () {
+        var pics = document.querySelectorAll('picture.js-theme-pic');
+        if (!pics.length) return;
+
+        function isLightTheme() {
+            var stored = localStorage.getItem('theme');
+            var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            return theme === 'light';
+        }
+
+        function update() {
+            var v = isLightTheme() ? 'light' : 'dark';
+            pics.forEach(function (pic) {
+                var source = pic.querySelector('source');
+                var img = pic.querySelector('img');
+                if (!source || !img) return;
+                var set = img.getAttribute('data-srcset-' + v);
+                var full = img.getAttribute('data-src-' + v);
+                if (set) {
+                    if (source.getAttribute('srcset') !== set) source.setAttribute('srcset', set);
+                    if (img.getAttribute('srcset') !== set) img.setAttribute('srcset', set);
+                } else if (full) {
+                    if (source.getAttribute('srcset') !== full) source.setAttribute('srcset', full);
+                }
+                if (full && img.getAttribute('src') !== full) img.setAttribute('src', full);
+            });
+        }
+
+        // React to theme changes dispatched by ThemeManager
+        window.addEventListener('themeChanged', update);
+        // Handle a stored theme override on first load
+        update();
+    })();
+    </script>
+
+</body>
+</html>
