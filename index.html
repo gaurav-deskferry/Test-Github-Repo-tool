@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio – pop-up storybook (web demo)</title>
+<style>
+  :root { --sky1:#2b2a55; --sky2:#6a5acd; --ground:#3d5a3a; --paper:#f3e6c8; --glow:#ffd36b; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; height:100%; background:#14121f; color:#f3e6c8; font-family: Georgia, serif; overflow:hidden; }
+  #hud { position:fixed; top:14px; left:0; right:0; text-align:center; z-index:5; pointer-events:none; }
+  #hud h1 { margin:0; font-size:20px; letter-spacing:.12em; font-weight:normal; }
+  #chapter { opacity:.8; font-size:14px; margin-top:4px; font-style:italic; }
+  #controls { position:fixed; bottom:16px; left:0; right:0; display:flex; gap:14px; justify-content:center; align-items:center; z-index:5; font-size:14px; }
+  #controls button { background:#f3e6c8; color:#2b2a55; border:0; border-radius:16px; padding:7px 16px; font:inherit; cursor:pointer; }
+  #hint { position:fixed; bottom:56px; width:100%; text-align:center; font-size:13px; opacity:.7; z-index:5; transition:opacity .4s; }
+  #viewport { position:absolute; inset:0; perspective:1300px; perspective-origin:50% 40%; }
+  #camera { position:absolute; left:50%; top:52%; width:0; height:0; transform-style:preserve-3d; will-change:transform; }
+  #book { position:absolute; transform-style:preserve-3d; transform: translate(-320px,-150px) rotateX(62deg); width:640px; height:360px; }
+  .page { position:absolute; width:640px; height:360px; transform-style:preserve-3d; }
+  #floor { background:linear-gradient(#e9dcb9,var(--ground)); box-shadow:0 0 0 6px #6b3f2a, 0 30px 60px #0008; }
+  #wall  { top:-360px; left:0; transform-origin:50% 100%; background:linear-gradient(var(--sky1),var(--sky2) 70%,#e9a86f); border-top:6px solid #6b3f2a; }
+  #cover { position:absolute; inset:0; background:#6b2a2a; border:4px solid #d9b45a; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#d9b45a; font-size:42px; letter-spacing:.2em; transform:translateZ(1px); transition:opacity .2s; pointer-events:none; }
+  #cover small { font-size:14px; letter-spacing:.1em; }
+  .piece { position:absolute; transform-origin:50% 100%; transform-style:preserve-3d; will-change:transform; }
+  .piece > i { position:absolute; inset:0; display:block; }
+  #window { cursor:pointer; }
+  #window.glow i { background:radial-gradient(circle,#fff6c9,var(--glow) 55%,#e08a2a); box-shadow:0 0 40px 14px #ffd36b88; border-radius:40% 40% 4px 4px; animation:pulse 1.6s infinite alternate; }
+  @keyframes pulse { to { box-shadow:0 0 70px 26px #ffd36baa; } }
+  #fade { position:fixed; inset:0; background:#fff4cf; opacity:0; pointer-events:none; z-index:4; }
+  #stage { transform-style:preserve-3d; }
+</style>
+</head>
+<body>
+<div id="hud"><h1>FOLIO</h1><div id="chapter"></div></div>
+<div id="viewport"><div id="camera"><div id="book">
+  <div class="page" id="floor"><div id="pieces-floor" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
+    <div class="page" id="wall"><div id="pieces-wall" style="position:absolute;inset:0;transform-style:preserve-3d"></div><div id="cover"><span>FOLIO</span><small>a pop-up storybook</small></div></div>
+  </div>
+</div></div></div>
+<div id="fade"></div>
+<div id="hint"></div>
+<div id="controls">
+  <button id="toggle">Unfold</button>
+  <label>Hinge <input id="hinge" type="range" min="0" max="100" value="0"></label>
+  <span>Pinch / scroll / click the window to dive</span>
+</div>
+<script>
+const CHAPTERS = [
+  { name:"I. The Lantern House",  sky:["#1d2b45","#4a6fa5","#e9a86f"], ground:"#3d5a3a" },
+  { name:"II. The Reading Room",  sky:["#3a2418","#7a4a2b","#d49a5a"], ground:"#5a3a24" },
+  { name:"III. The Sky in the Lantern", sky:["#0f1b3d","#3b4fa0","#9fb7ff"], ground:"#2c4a6b" },
+  { name:"IV. Under the Paper Sea", sky:["#04202b","#0d5c6b","#3fb0a8"], ground:"#d9c48a" },
+];
+// pieces: [target, x, w, h, depth(z offset for wall pieces), delay, css background/clip]
+const SCENES = [
+  [ ["floor",60,90,140,0,"tree"],["floor",170,70,110,0.12,"tree"],["floor",470,90,150,0.24,"tree"],["floor",260,140,150,0.36,"house"],["wall",80,60,60,0.5,"moon"] ],
+  [ ["floor",70,120,90,0,"shelf"],["floor",440,110,130,0.14,"shelf"],["floor",250,150,100,0.28,"house"],["wall",70,50,50,0.42,"moon"] ],
+  [ ["floor",90,70,150,0,"tower"],["floor",420,80,170,0.16,"tower"],["floor",250,140,140,0.32,"house"],["wall",500,60,60,0.5,"moon"] ],
+  [ ["floor",60,100,70,0,"wave"],["floor",470,110,80,0.14,"wave"],["floor",250,140,130,0.3,"house"],["wall",300,60,60,0.5,"moon"] ],
+];
+const SHAPES = {
+  tree:  c=>`<i style="background:#2f7a4a;clip-path:polygon(50% 0,100% 70%,60% 70%,60% 100%,40% 100%,40% 70%,0 70%)"></i>`,
+  shelf: c=>`<i style="background:#8a5a34;background-image:repeating-linear-gradient(#0003 0 3px,transparent 3px 28px)"></i>`,
+  tower: c=>`<i style="background:#cdbf9b;clip-path:polygon(0 100%,0 20%,50% 0,100% 20%,100% 100%)"></i>`,
+  wave:  c=>`<i style="background:#2f7fa0;clip-path:polygon(0 100%,0 40%,25% 10%,50% 40%,75% 10%,100% 40%,100% 100%)"></i>`,
+  house: c=>`<i style="background:#d9b48a;clip-path:polygon(0 100%,0 40%,50% 0,100% 40%,100% 100%)"></i>`,
+  moon:  c=>`<i style="background:#fff6c9;border-radius:50%;box-shadow:0 0 30px #fff6c9"></i>`,
+};
+const $ = s => document.querySelector(s);
+const state = { chapter:0, hinge:0, targetHinge:0, diving:false, dive:0, pieces:[], opened:false };
+window.__folio = state;
+
+function build(ci) {
+  const ch = CHAPTERS[ci];
+  const root = document.documentElement.style;
+  root.setProperty("--sky1",ch.sky[0]); root.setProperty("--sky2",ch.sky[1]); root.setProperty("--ground",ch.ground);
+  $("#wall").style.background = `linear-gradient(${ch.sky[0]},${ch.sky[1]} 70%,${ch.sky[2]})`;
+  $("#chapter").textContent = ch.name;
+  for (const id of ["#pieces-floor","#pieces-wall"]) $(id).innerHTML = "";
+  state.pieces = [];
+  SCENES[ci].forEach(([target,x,w,h,delay,kind]) => {
+    const el = document.createElement("div");
+    el.className = "piece";
+    el.innerHTML = SHAPES[kind]();
+    el.style.cssText = `left:${x}px;width:${w}px;height:${h}px;` + (target==="floor" ? `bottom:${30+ (x%3)*40}px;` : `top:${40}px;`);
+    if (kind==="house") {
+      el.id="window";
+      el.innerHTML += `<div class="piece glow-win" style="left:35%;top:45%;width:30%;height:35%;position:absolute"><i></i></div>`;
+      el.querySelector(".glow-win i").style.cssText="background:radial-gradient(circle,#fff6c9,#ffd36b 55%,#e08a2a);box-shadow:0 0 30px 10px #ffd36b88;border-radius:40% 40% 2px 2px";
+      el.addEventListener("click", () => startDive());
+    }
+    $(target==="floor" ? "#pieces-floor" : "#pieces-wall").appendChild(el);
+    state.pieces.push({ el, target, delay, p:0, v:0 });
+  });
+}
+
+// hinge: 0 = closed (wall lies on floor), 1 = fully open (wall upright)
+function render() {
+  const h = state.hinge;
+  $("#wall").style.transform = `rotateX(${-(180 - 90*h)}deg)`;
+  $("#cover").style.opacity = h < 0.08 ? 1 : 0;
+  $("#book").style.transform = `translate(-320px,${-120 + (1-h)*40}px) rotateX(${62 - (1-h)*0}deg)`;
+  for (const pc of state.pieces) {
+    // piece starts after hinge passes (0.35 + delay*0.5): spring-driven
+    const goal = h > 0.35 + pc.delay*0.5 ? 1 : 0;
+    const k = 120, d = 7; // underdamped spring => paper overshoot
+    pc.v += ((goal - pc.p)*k - pc.v*d) * (1/60);
+    pc.p += pc.v * (1/60);
+    pc.el.style.transform = pc.target==="floor"
+      ? `rotateX(${-90*pc.p}deg)` // flat -> upright
+      : `translateZ(${pc.p*30}px) scale(${0.3+0.7*Math.min(pc.p,1.15)})`;
+    pc.el.style.opacity = pc.p > 0.02 ? 1 : 0;
+  }
+  state.opened = h > 0.95;
+  $("#toggle").textContent = state.targetHinge > 0.5 ? "Fold" : "Unfold";
+  $("#hint").style.opacity = (state.opened && !state.diving) ? 1 : 0;
+  $("#hint").textContent = state.opened ? "Pinch, scroll or click the glowing window to dive" : "";
+}
+
+// dive: camera pushes toward the window, flash, next chapter, camera settles back
+let diveStart = 0;
+function startDive() {
+  if (state.diving || !state.opened) return;
+  state.diving = true; diveStart = performance.now();
+}
+function updateDive(now) {
+  if (!state.diving) return;
+  const t = (now - diveStart)/1400; state.dive = t;
+  const e = Math.min(t,1);
+  const ease = e*e*(3-2*e);
+  // zoom into the window; the fade covers the swap to the next chapter
+  $("#camera").style.transform = `translateZ(${ease*(t<0.55?1:0)*900}px) translateY(${-ease*(t<0.55?1:0)*60}px)`;
+  $("#fade").style.opacity = t<0.55 ? Math.max(0,(t-0.3)/0.25) : Math.max(0, 1-(t-0.55)/0.35);
+  if (t >= 0.55 && !state._swapped) {
+    state._swapped = true;
+    state.chapter = (state.chapter + 1) % CHAPTERS.length;
+    build(state.chapter);
+    state.hinge = 0.5; // pieces spring up again in the new chapter
+    $("#camera").style.transform = "";
+  }
+  if (t >= 1) { state.diving = false; state._swapped = false; $("#fade").style.opacity = 0; }
+}
+
+function frame(now) {
+  if (!state.diving) state.hinge += (state.targetHinge - state.hinge) * 0.08;
+  else if (state._swapped) state.hinge += (1 - state.hinge) * 0.1;
+  $("#hinge").value = Math.round(state.hinge*100);
+  updateDive(now);
+  render();
+  requestAnimationFrame(frame);
+}
+
+$("#hinge").addEventListener("input", e => { state.targetHinge = e.target.value/100; });
+$("#toggle").addEventListener("click", () => { state.targetHinge = state.targetHinge > 0.5 ? 0 : 1; });
+addEventListener("wheel", e => { if (state.opened && e.deltaY < 0) startDive(); }, { passive:true });
+// touch pinch-out dives too
+let pd = 0;
+addEventListener("touchmove", e => { if (e.touches.length===2) { const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if (pd && d-pd > 30) startDive(); pd = d; } }, { passive:true });
+addEventListener("touchend", () => { pd = 0; });
+addEventListener("keydown", e => { if (e.key===" ") $("#toggle").click(); if (e.key==="Enter") startDive(); });
+
+build(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
