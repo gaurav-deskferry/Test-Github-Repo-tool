@@ -5,4 +5,4 @@ and yours to edit, reorder or delete at any time.
 
 ## Gotchas
 
-- index.html: in Chromium headless, preserve-3d pages with box-shadow/outline/border-radius on a child plane cause the plane's lower part to render blank; use plain borders.
+- index.html: the book is a Canvas2D software 3D renderer (no CSS 3D, no dependencies). Card art is painted once into offscreen canvases (CHAPTERS[].cards[].paint), then mapped onto subdivided quads each frame. A portal card's paint() receives the next chapter's wall texture, which is what makes the dive seamless; keep portal rects 5:3 like the wall (4×2.4 page).
